@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>特效擲骰子</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f0f0f0; overflow: hidden; }
+        
+        #dice {
+            width: 100px; height: 100px; background: white; border: 2px solid #333;
+            border-radius: 15px; display: flex; justify-content: center; align-items: center;
+            font-size: 40px; font-weight: bold; cursor: pointer; user-select: none;
+            /* 改用 fixed 確保它在視窗內 */
+            position: fixed; 
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .falling { animation: drop 0.8s ease-in forwards; }
+        @keyframes drop {
+            0% { top: -100px; }
+            100% { top: 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="dice" onclick="rollDice()">點我擲骰子</div>
+
+    <script>
+        const dice = document.getElementById('dice');
+
+        function rollDice() {
+            dice.classList.remove('falling');
+            // 強制重繪以觸發動畫
+            void dice.offsetWidth; 
+            dice.classList.add('falling');;
+
+            setTimeout(() => {
+                const result = Math.floor(Math.random() * 6) + 1;
+                dice.innerText = result;
+
+                confetti({
+                    particleCount: 150,
+                    spread: 100,
+                    origin: { y: 0.6 }
+                });
+            }, 800);
+        }
+    </script>
+</body>
+</html>
